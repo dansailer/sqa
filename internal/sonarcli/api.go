@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-// Version returns the sonar CLI version (e.g. "1.12.0").
+// Version returns the sonar CLI version (e.g. "1.14.0").
 func (r *Runner) Version(ctx context.Context) (string, error) {
 	out, _, err := r.Run(ctx, "--version")
 	if err != nil {

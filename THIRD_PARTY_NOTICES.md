@@ -22,28 +22,28 @@ Contents of each release archive:
 | | |
 | --- | --- |
 | Component | SonarQube CLI (`sonar`), the official command-line interface for SonarQube |
-| Version | 1.12.0.17622 |
+| Version | 1.14.0.18819 |
 | Copyright | Copyright (C) SonarSource Sàrl |
 | License | GNU Lesser General Public License v3.0 (LGPL-3.0), see `licenses/sonarqube-cli-LGPL-3.0.txt`; the LGPL incorporates the GNU GPL v3.0, see `licenses/sonarqube-cli-GPL-3.0.txt` |
-| Source code | https://github.com/SonarSource/sonarqube-cli (this version: tag [`1.12.0.17622`](https://github.com/SonarSource/sonarqube-cli/tree/1.12.0.17622)) |
-| Source code (copy shipped with each `sqa` release) | `sonarqube-cli-1.12.0.17622-source.tar.gz`, a release asset next to the archives on the same GitHub release page; it is SonarSource's tag archive https://github.com/SonarSource/sonarqube-cli/archive/refs/tags/1.12.0.17622.tar.gz, downloaded by the release workflow and verified against the SHA-256 below |
-| SHA-256 (source tarball) | `0d714bbefe108de876aa5a8af4b21c504a4b93e849c95a5eddb9c59d5648836d` |
-| Binary redistributed (linux/amd64) | https://binaries.sonarsource.com/Distribution/sonarqube-cli/1.12.0.17622/linux/sonarqube-cli-1.12.0.17622-linux-x86-64.bin |
-| SHA-256 (linux/amd64) | `c692e64dad89ea9e2388ec338dad47fa8703954e1c0ca8af111bc43e34afaa99` |
-| Binary redistributed (windows/amd64) | https://binaries.sonarsource.com/Distribution/sonarqube-cli/1.12.0.17622/windows/sonarqube-cli-1.12.0.17622-windows-x86-64.exe |
-| SHA-256 (windows/amd64) | `52dc02877bfc25bd436f7ff596821fd3605cfa5b760321866456a1d6590b984a` |
+| Source code | https://github.com/SonarSource/sonarqube-cli (this version: tag [`1.14.0.18819`](https://github.com/SonarSource/sonarqube-cli/tree/1.14.0.18819)) |
+| Source code (copy shipped with each `sqa` release) | `sonarqube-cli-1.14.0.18819-source.tar.gz`, a release asset next to the archives on the same GitHub release page; it is SonarSource's tag archive https://github.com/SonarSource/sonarqube-cli/archive/refs/tags/1.14.0.18819.tar.gz, downloaded by the release workflow and verified against the SHA-256 below |
+| SHA-256 (source tarball) | `0423d59871535cc1009c909ea9776791a00201223a3045ce6b384b329aee58d3` |
+| Binary redistributed (linux/amd64) | https://binaries.sonarsource.com/Distribution/sonarqube-cli/1.14.0.18819/linux/sonarqube-cli-1.14.0.18819-linux-x86-64.bin |
+| SHA-256 (linux/amd64) | `c53b6db72af2386554a670f4f6dcf84b44a7e797c16bad1684bf25445e6458cd` |
+| Binary redistributed (windows/amd64) | https://binaries.sonarsource.com/Distribution/sonarqube-cli/1.14.0.18819/windows/sonarqube-cli-1.14.0.18819-windows-x86-64.exe |
+| SHA-256 (windows/amd64) | `10726fde5d65c375c1840cb75b8ae4ae40193b2e9513c592366e7875b575a6e6` |
 
 The binary is redistributed **unmodified**, exactly as published by
 SonarSource at the URL for your platform above. It is stored as an opaque
 file inside the `sqa` executable and, on first use, written unchanged to
-`~/.local/share/sqa/bin/sonar-1.12.0.17622` (or under `$XDG_DATA_HOME`), or
-to `%LOCALAPPDATA%\sqa\bin\sonar-1.12.0.17622.exe` on Windows, where its
+`~/.local/share/sqa/bin/sonar-1.14.0.18819` (or under `$XDG_DATA_HOME`), or
+to `%LOCALAPPDATA%\sqa\bin\sonar-1.14.0.18819.exe` on Windows, where its
 SHA-256 is checked against the value above. `sqa` runs it as a separate
 program; it is not linked into `sqa`. You can verify it yourself:
 
 ```sh
-sha256sum ~/.local/share/sqa/bin/sonar-1.12.0.17622
-# Windows: Get-FileHash "$env:LOCALAPPDATA\sqa\bin\sonar-1.12.0.17622.exe"
+sha256sum ~/.local/share/sqa/bin/sonar-1.14.0.18819
+# Windows: Get-FileHash "$env:LOCALAPPDATA\sqa\bin\sonar-1.14.0.18819.exe"
 ```
 
 ### What is inside the `sonar` binary
@@ -54,10 +54,10 @@ appended. Its components keep their own licences. The lists below are our
 best reading of the upstream sources for this version; SonarSource does not
 publish a bill of materials for the binary, so they may be incomplete.
 
-**Bun runtime** v1.4.4 (the version in the upstream `mise.toml` and in the
-binary's own version string), MIT licensed, https://github.com/oven-sh/bun/tree/bun-v1.4.4.
+**Bun runtime** v1.4.5 (the version in the upstream `mise.toml` and in the
+binary's own version string), MIT licensed, https://github.com/oven-sh/bun/tree/bun-v1.4.5.
 Bun's licence page for that version,
-https://github.com/oven-sh/bun/blob/bun-v1.4.4/docs/project/license.mdx,
+https://github.com/oven-sh/bun/blob/bun-v1.4.5/docs/project/license.mdx,
 lists everything Bun links, in full. In short:
 
 | Component in Bun | Licence |
@@ -81,67 +81,161 @@ The LGPL relinking instructions for JavaScriptCore are on Bun's licence page
 above; the WebKit source is at https://github.com/oven-sh/WebKit.
 
 **npm packages.** The production dependency tree of `sonarqube-cli`
-1.12.0.17622, as resolved by its `bun.lock` (from `package.json`
+1.14.0.18819, as resolved by its `bun.lock` (from `package.json`
 `dependencies`, not `devDependencies`). `bun build --compile` bundles only
 the modules that are actually imported, so some of these are probably not
-in the binary, in particular `@sentry/bundler-plugins` and its build-time
+in the binary. That includes `@sentry/bundler-plugins` and its build-time
 dependencies (`oxc-parser` and its native bindings, `@rollup/*`, `glob`,
-`magic-string`, `sentry`). The `<platform>` packages are native bindings for
-the build platform.
+`magic-string`, `sentry`), and the server stack pulled in by
+`@modelcontextprotocol/sdk` (`express`, `hono`, `zod`, and their
+dependencies). The `<platform>` packages are native bindings for the build
+platform.
 
 | Package | Version | Licence |
 | --- | --- | --- |
 | `@clack/core` | 1.5.1 | MIT |
+| `@hono/node-server` | 2.1.11 | MIT |
+| `@isaacs/nonrecursive-glob-match` | 1.1.0 | BlueOak-1.0.0 |
 | `@jridgewell/sourcemap-codec` | 1.5.5 | MIT |
+| `@modelcontextprotocol/sdk` | 1.32.2 | MIT |
 | `@opentelemetry/api` | 1.9.1 | Apache-2.0 |
 | `@oxc-parser/binding-<platform>` | 0.152.0 | MIT |
 | `@oxc-project/types` | 0.152.0 | MIT |
 | `@rollup/rollup-<platform>` | 4.63.1 | MIT |
-| `@sentry/bun` | 11.10.0 | MIT |
-| `@sentry/bundler-plugins` | 11.10.0 | MIT |
-| `@sentry/conventions` | 0.29.0 | MIT |
-| `@sentry/core` | 11.10.0 | MIT |
-| `@sentry/node` | 11.10.0 | MIT |
-| `@sentry/opentelemetry` | 11.10.0 | MIT |
-| `@sentry/server-runtime-injection` | 11.10.0 | MIT |
-| `@sentry/server-utils` | 11.10.0 | MIT |
+| `@sentry/bun` | 11.20.0 | MIT |
+| `@sentry/bundler-plugins` | 11.20.0 | MIT |
+| `@sentry/conventions` | 0.36.0 | MIT |
+| `@sentry/core` | 11.20.0 | MIT |
+| `@sentry/node` | 11.20.0 | MIT |
+| `@sentry/opentelemetry` | 11.20.0 | MIT |
+| `@sentry/server-runtime-injection` | 11.20.0 | MIT |
+| `@sentry/server-utils` | 11.20.0 | MIT |
 | `@toon-format/toon` | 2.3.1 | MIT |
+| `accepts` | 2.0.0 | MIT |
+| `ajv` | 8.20.0 | MIT |
+| `ajv-formats` | 3.0.1 | MIT |
 | `argparse` | 3.0.3 | PSF-2.0 |
 | `balanced-match` | 4.0.4 | MIT |
 | `base64-js` | 1.5.1 | MIT |
+| `body-parser` | 2.4.0 | MIT |
 | `brace-expansion` | 5.0.12 | MIT |
-| `commander` | 15.0.0 | MIT |
+| `bytes` | 3.1.2 | MIT |
+| `call-bind-apply-helpers` | 1.0.2 | MIT |
+| `call-bound` | 1.0.4 | MIT |
+| `commander` | 15.1.0 | MIT |
+| `content-disposition` | 2.0.1 | MIT |
+| `content-type` | 1.0.5 | MIT |
+| `content-type` | 2.1.0 | MIT |
+| `cookie` | 0.7.2 | MIT |
+| `cookie-signature` | 1.2.2 | MIT |
+| `cors` | 2.8.6 | MIT |
+| `cross-spawn` | 7.1.2 | MIT |
+| `debug` | 4.4.3 | MIT |
+| `depd` | 2.0.0 | MIT |
 | `dotenv` | 17.4.2 | BSD-2-Clause |
+| `dunder-proto` | 1.0.1 | MIT |
+| `eckey-utils` | 0.7.14 | ISC |
+| `ee-first` | 1.1.1 | MIT |
+| `encodeurl` | 2.0.3 | MIT |
+| `es-define-property` | 1.0.1 | MIT |
+| `es-errors` | 1.3.0 | MIT |
+| `es-object-atoms` | 1.1.1 | MIT |
+| `escape-html` | 1.0.3 | MIT |
+| `etag` | 1.8.1 | MIT |
+| `eventsource` | 3.0.7 | MIT |
+| `eventsource-parser` | 3.1.1 | MIT |
+| `express` | 5.3.0 | MIT |
+| `express-rate-limit` | 8.7.5 | MIT |
 | `fast-deep-equal` | 2.0.1 | MIT |
+| `fast-deep-equal` | 3.1.3 | MIT |
 | `fast-string-truncated-width` | 3.0.3 | MIT |
 | `fast-string-width` | 3.0.2 | MIT |
+| `fast-uri` | 3.1.9 | BSD-3-Clause |
 | `fast-wrap-ansi` | 0.2.2 | MIT |
-| `glob` | 13.0.6 | BlueOak-1.0.0 |
+| `finalhandler` | 2.1.1 | MIT |
+| `forwarded` | 0.2.0 | MIT |
+| `fresh` | 2.0.0 | MIT |
+| `function-bind` | 1.1.2 | MIT |
+| `get-intrinsic` | 1.3.0 | MIT |
+| `get-proto` | 1.0.1 | MIT |
+| `glob` | 14.0.7 | BlueOak-1.0.0 |
+| `gopd` | 1.2.0 | MIT |
 | `graceful-fs` | 4.2.11 | ISC |
-| `has-flag` | 4.0.0 | MIT |
+| `has-symbols` | 1.1.0 | MIT |
+| `hasown` | 2.0.4 | MIT |
+| `hono` | 4.13.21 | MIT |
+| `http-errors` | 2.0.1 | MIT |
+| `iconv-lite` | 0.7.3 | MIT |
 | `imurmurhash` | 0.1.4 | MIT |
+| `inherits` | 2.0.4 | ISC |
+| `ip-address` | 10.7.6 | MIT |
+| `ipaddr.js` | 1.9.1 | MIT |
+| `is-promise` | 4.0.0 | MIT |
+| `isexe` | 2.0.0 | ISC |
+| `jose` | 6.2.18 | MIT |
 | `js-yaml` | 5.5.0 | MIT |
+| `json-schema-traverse` | 1.0.0 | MIT |
+| `json-schema-typed` | 8.0.2 | BSD-2-Clause |
 | `launchdarkly-eventsource` | 2.0.3 | MIT |
-| `launchdarkly-js-sdk-common` | 5.8.3 | Apache-2.0 |
-| `launchdarkly-node-client-sdk` | 3.4.3 | Apache-2.0 |
+| `launchdarkly-js-sdk-common` | 5.8.4 | Apache-2.0 |
+| `launchdarkly-node-client-sdk` | 3.4.5 | Apache-2.0 |
 | `lru-cache` | 11.5.3 | BlueOak-1.0.0 |
 | `magic-string` | 0.30.21 | MIT |
-| `minimatch` | 10.2.6 | BlueOak-1.0.0 |
+| `math-intrinsics` | 1.1.0 | MIT |
+| `media-typer` | 1.1.1 | MIT |
+| `merge-descriptors` | 2.0.0 | MIT |
+| `mime-db` | 1.54.0 | MIT |
+| `mime-types` | 3.0.2 | MIT |
+| `minimatch` | 11.0.8 | BlueOak-1.0.0 |
 | `minipass` | 7.1.3 | BlueOak-1.0.0 |
+| `ms` | 2.1.3 | MIT |
+| `negotiator` | 1.1.0 | MIT |
 | `neverthrow` | 8.2.0 | MIT |
-| `node-forge` | 1.4.3 | BSD-3-Clause OR GPL-2.0 |
+| `node-forge` | 1.4.4 | (BSD-3-Clause OR GPL-2.0) |
 | `node-localstorage` | 1.3.1 | MIT |
-| `openpgp` | 6.3.2 | LGPL-3.0-or-later |
+| `object-assign` | 4.1.1 | MIT |
+| `object-inspect` | 1.14.0 | MIT |
+| `on-finished` | 2.4.2 | MIT |
+| `once` | 1.4.0 | ISC |
+| `openpgp` | 6.3.3 | LGPL-3.0+ |
 | `oxc-parser` | 0.152.0 | MIT |
-| `path-scurry` | 2.0.2 | BlueOak-1.0.0 |
+| `parseurl` | 1.3.3 | MIT |
+| `path-key` | 3.1.1 | MIT |
+| `path-scurry` | 3.0.0 | BlueOak-1.0.0 |
+| `path-to-regexp` | 8.4.2 | MIT |
 | `picocolors` | 1.1.1 | ISC |
 | `picomatch` | 4.0.7 | MIT |
-| `sentry` | 0.45.0 | FSL-1.1-Apache-2.0 |
+| `pkce-challenge` | 5.0.2 | MIT |
+| `proxy-addr` | 2.0.8 | MIT |
+| `qs` | 6.17.1 | BSD-3-Clause |
+| `range-parser` | 1.3.0 | MIT |
+| `raw-body` | 3.0.2 | MIT |
+| `require-from-string` | 2.0.2 | MIT |
+| `router` | 2.3.0 | MIT |
+| `safer-buffer` | 2.1.2 | MIT |
+| `send` | 1.2.1 | MIT |
+| `sentry` | 0.50.0 | FSL-1.1-Apache-2.0 |
+| `serve-static` | 2.2.1 | MIT |
+| `setprototypeof` | 1.2.0 | ISC |
+| `shebang-command` | 2.0.0 | MIT |
+| `shebang-regex` | 3.0.0 | MIT |
+| `side-channel` | 1.1.1 | MIT |
+| `side-channel-list` | 1.0.1 | MIT |
+| `side-channel-map` | 1.0.1 | MIT |
+| `side-channel-weakmap` | 1.0.2 | MIT |
 | `sisteransi` | 1.0.5 | MIT |
 | `slide` | 1.1.6 | ISC |
 | `smol-toml` | 1.9.1 | BSD-3-Clause |
-| `supports-color` | 8.1.1 | MIT |
+| `statuses` | 2.0.2 | MIT |
+| `toidentifier` | 1.0.1 | MIT |
+| `type-is` | 2.1.0 | MIT |
+| `unpipe` | 1.0.0 | MIT |
+| `vary` | 1.1.2 | MIT |
+| `which` | 2.0.2 | ISC |
+| `wrappy` | 1.0.2 | ISC |
 | `write-file-atomic` | 1.3.4 | ISC |
+| `zod` | 4.6.7 | MIT |
+| `zod-to-json-schema` | 3.25.2 | ISC |
 
 The licence texts of these components are in their source repositories
 (and, for npm packages, in each package tarball on https://www.npmjs.com).
@@ -162,7 +256,7 @@ sonar:
 downloads another official release from SonarSource and uses it instead.
 
 The corresponding source code is published by SonarSource at the repository
-and tag above, and a copy of it (`sonarqube-cli-1.12.0.17622-source.tar.gz`)
+and tag above, and a copy of it (`sonarqube-cli-1.14.0.18819-source.tar.gz`)
 is attached to every `sqa` release that bundles this version.
 
 ## Not included: `sonar-secrets`
