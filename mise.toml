@@ -21,7 +21,7 @@ sonar_bin_windows = "internal/sonarcli/bundled/sonar-windows-amd64.exe"
 # SHA-256 of GitHub's tag archive of the sonar CLI source for PinnedVersion
 # (https://github.com/SonarSource/sonarqube-cli/archive/refs/tags/<version>.tar.gz).
 # Update it together with PinnedVersion in internal/sonarcli/install.go.
-sonar_source_sha256 = "0d714bbefe108de876aa5a8af4b21c504a4b93e849c95a5eddb9c59d5648836d"
+sonar_source_sha256 = "0423d59871535cc1009c909ea9776791a00201223a3045ce6b384b329aee58d3"
 ldflags = '-s -w -X github.com/dansailer/sqa/internal/cli.version=${VERSION:-dev} -X github.com/dansailer/sqa/internal/cli.commit=${COMMIT:-$(git rev-parse HEAD 2>/dev/null)}'
 
 [tasks.build]

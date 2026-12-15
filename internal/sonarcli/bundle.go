@@ -16,7 +16,7 @@ import (
 // builds use the bundled_sonar build tag). It is extracted to disk on first
 // use, because the OS can only exec a file.
 type Bundle struct {
-	Version  string // full sonar version, e.g. 1.12.0.17622
+	Version  string // full sonar version, e.g. 1.14.0.18819
 	Platform string // SonarSource platform name, e.g. linux-x86-64
 	SHA256   string // expected digest of Data, compiled into sqa
 	Data     []byte

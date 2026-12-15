@@ -20,16 +20,16 @@ import (
 const DistributionBaseURL = "https://binaries.sonarsource.com/Distribution/sonarqube-cli"
 
 // PinnedVersion is the sonar CLI release sqa is tested against.
-const PinnedVersion = "1.12.0.17622"
+const PinnedVersion = "1.14.0.18819"
 
 // pinnedChecksums are the SHA-256 digests SonarSource publishes next to each
 // binary (<binary>.sha256) for PinnedVersion. Embedding them means a
 // compromised download host cannot serve a matching binary + checksum pair.
 var pinnedChecksums = map[string]string{
-	"linux-x86-64":   "c692e64dad89ea9e2388ec338dad47fa8703954e1c0ca8af111bc43e34afaa99",
-	"linux-arm64":    "258cb106e50721f6e58ba0e0bccd1c88cdc1bfe6b394871dc6640dc43ca12fea",
-	"macos-arm64":    "b64ce7175fb6cd63b277e6981052285fc4bb0437d98144ca754c054d66972838",
-	"windows-x86-64": "52dc02877bfc25bd436f7ff596821fd3605cfa5b760321866456a1d6590b984a",
+	"linux-x86-64":   "c53b6db72af2386554a670f4f6dcf84b44a7e797c16bad1684bf25445e6458cd",
+	"linux-arm64":    "391b534b78fd935b793079adef874ce430b44cf7f9474eadc70c967196331ad0",
+	"macos-arm64":    "f00425124606f6b4e8244d536e070f0bbcec1ec34c4c8660c7d29d1f3c2e627b",
+	"windows-x86-64": "10726fde5d65c375c1840cb75b8ae4ae40193b2e9513c592366e7875b575a6e6",
 }
 
 // Platform maps GOOS/GOARCH to SonarSource's artifact platform names.

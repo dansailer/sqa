@@ -21,7 +21,7 @@ decision**.
 
 ## Why sqa and not just `sonar`?
 
-`sonar` 1.12 can technically do all of this via `sonar list issues` and
+`sonar` 1.14 can technically do all of this via `sonar list issues` and
 `sonar api` (hotspots, rules, source, transitions). `sqa` exists because:
 
 - **`sonar list issues` does not include security hotspots.** `sqa findings` /
@@ -41,7 +41,7 @@ decision**.
 ## Install
 
 Release binaries are built for **Linux amd64** and **Windows amd64**. Each
-release contains the official SonarSource `sonar` CLI (`1.12.0.17622`,
+release contains the official SonarSource `sonar` CLI (`1.14.0.18819`,
 unmodified, LGPL-3.0, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 On first use `sqa` extracts it to `~/.local/share/sqa/bin/sonar-<version>`
 (or `%LOCALAPPDATA%\sqa\bin\sonar-<version>.exe` on Windows) and checks
@@ -301,7 +301,7 @@ It comes from one `/api/qualitygates/project_status` call (plus one
 JSON and TOON it is the `summary` field. Problems reading the gate become a
 note and never fail `findings`. `--no-summary` skips it.
 
-`sonar` 1.12 itself has no coverage command. `sonar quality-gate status
+`sonar` 1.14 itself has no coverage command. `sonar quality-gate status
 --category coverage` lists the worst-covered files, but only for a coverage
 condition that is already failing, and it shows no line ranges.
 
@@ -353,7 +353,7 @@ before deciding whether it needs a fix. A vulnerability needs a fix. In
 SonarQube a hotspot starts as `TO_REVIEW`. A review sets it to `REVIEWED` with
 the resolution `FIXED`, `SAFE` or `ACKNOWLEDGED` (reviewed, fix still pending).
 
-**What `sonar` 1.12 does with hotspots** (checked in the 1.12.0.17622 source
+**What `sonar` 1.14 does with hotspots** (checked in the 1.14.0.18819 source
 and `--help`):
 
 - `sonar list` has only `issues`, `projects` and `orgs`. `sonar list issues`
@@ -424,7 +424,7 @@ auth:
   store: file                  # file (default) or keychain
   credentials_file: ""         # default ~/.config/sqa/credentials.json (%APPDATA%\sqa\ on Windows)
 sonar:
-  version: "1.12.0.17622"      # sonar CLI version (default: bundled/pinned); another value uses `sqa setup --sonar-version` downloads
+  version: "1.14.0.18819"      # sonar CLI version (default: bundled/pinned); another value uses `sqa setup --sonar-version` downloads
   path: ""                     # use this sonar binary instead of the bundled or downloaded one
   home: ""                     # SONAR_USER_HOME for sonar, default ~/.local/share/sqa/sonar-home
   telemetry: false             # true lets sonar send usage telemetry and Sentry error reports
